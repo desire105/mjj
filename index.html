@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+  <title>Mahi Jamadar · Brand Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --fg: #1E1713;
+      --accent: #8B8A6B;
+      --border: #D4D4D8;
+      --green: #22C55E;
+      --ease-industrial: cubic-bezier(0.16, 1, 0.3, 1);
+      --grid-max: 1600px;
+    }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ----- NOISE OVERLAY ----- */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ----- 12-COLUMN STRUCTURAL GRID ----- */
+    .structural-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      max-width: var(--grid-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .structural-grid .grid-line {
+      border-right: 1px solid rgba(30, 23, 19, 0.06);
+      height: 100%;
+    }
+
+    .structural-grid .grid-line:last-child {
+      border-right: none;
+    }
+
+    /* ----- MAIN CONTENT WRAPPER ----- */
+    .main-content {
+      position: relative;
+      z-index: 1;
+      max-width: var(--grid-max);
+      margin: 0 auto;
+    }
+
+    /* ----- STICKY HEADER ----- */
+    .fixed-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .header-left {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--fg);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .header-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .logo-img {
+      height: 75px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-right .cta-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      padding: 0.6rem 1.8rem;
+      border-radius: 9999px;
+      border: 1px solid var(--fg);
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.4s var(--ease-industrial);
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* ----- HAMBURGER BUTTON ----- */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      z-index: 102;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      padding: 0;
+      position: relative;
+      transition: all 0.3s var(--ease-industrial);
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(30, 23, 19, 0.04);
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--fg);
+      margin: 2.5px 0;
+      transition: all 0.4s var(--ease-industrial);
+      transform-origin: center;
+      border-radius: 1px;
+    }
+
+    .hamburger-btn.active {
+      border-color: transparent;
+      background: rgba(30, 23, 19, 0.04);
+    }
+
+    .hamburger-btn.active .hamburger-line:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger-btn.active .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn.active .hamburger-line:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* ----- MOBILE MENU OVERLAY ----- */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      background: rgba(30, 23, 19, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-industrial);
+    }
+
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ----- MOBILE MENU PANEL ----- */
+    .mobile-menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      z-index: 99;
+      padding: 2rem 2.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-industrial);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 40px rgba(30, 23, 19, 0.08);
+    }
+
+    .mobile-menu-panel.active {
+      transform: translateX(0);
+    }
+
+    .mobile-close-btn {
+      align-self: flex-end;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--ease-industrial);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .mobile-close-btn:hover {
+      background: rgba(30, 23, 19, 0.04);
+      border-color: var(--fg);
+    }
+
+    .mobile-close-btn::before,
+    .mobile-close-btn::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 1.5px;
+      background: var(--fg);
+      border-radius: 1px;
+      transition: all 0.3s;
+    }
+
+    .mobile-close-btn::before {
+      transform: rotate(45deg);
+    }
+
+    .mobile-close-btn::after {
+      transform: rotate(-45deg);
+    }
+
+    .mobile-close-btn:hover::before,
+    .mobile-close-btn:hover::after {
+      background: var(--accent);
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .mobile-nav-link {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.8rem;
+      color: var(--fg);
+      text-decoration: none;
+      transition: all 0.35s var(--ease-industrial);
+      cursor: pointer;
+      position: relative;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid transparent;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .mobile-nav-link:hover {
+      border-bottom-color: var(--fg);
+      padding-left: 0.8rem;
+      color: var(--accent);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-cta-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      border: 1px solid var(--fg);
+      background: var(--fg);
+      color: var(--bg);
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.4s var(--ease-industrial);
+    }
+
+    .mobile-cta-btn:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+
+    .mobile-status {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: rgba(30, 23, 19, 0.5);
+    }
+
+    .mobile-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseRing 2.5s infinite;
+    }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      min-height: 100vh;
+      padding-top: 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      position: relative;
+    }
+
+    .status-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: 0.3;
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .status-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--fg);
+    }
+
+    .hero-heading {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 8vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      -webkit-text-stroke: 1.5px var(--fg);
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-heading-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-heading-solid {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--fg);
+    }
+
+    .tech-readout {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(30, 23, 19, 0.5);
+      flex-wrap: wrap;
+    }
+
+    .start-btn {
+      margin-top: 3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      padding: 1.2rem 3rem;
+      border: 1px solid var(--fg);
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      width: fit-content;
+      transition: all 0.4s var(--ease-industrial);
+    }
+
+    .start-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .start-btn .arrow-icon {
+      display: inline-block;
+      transition: transform 0.4s var(--ease-industrial);
+      font-size: 1.2rem;
+    }
+
+    .start-btn:hover .arrow-icon {
+      transform: rotate(90deg);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-frame {
+      position: absolute;
+      inset: 20px;
+      overflow: hidden;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.2);
+    }
+
+    .glass-card {
+      position: absolute;
+      bottom: 3rem;
+      right: 2rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      min-width: 200px;
+    }
+
+    .glass-card .mono-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(30, 23, 19, 0.4);
+      margin-bottom: 0.5rem;
+    }
+
+    .glass-card .stat-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .glass-card .stat-fill {
+      height: 3px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .glass-card .stat-value {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--fg);
+    }
+
+    /* ----- MARQUEE TICKER ----- */
+    .marquee-ticker {
+      width: 100%;
+      height: 120px;
+      background: #F9F9F7;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .marquee-content {
+      display: flex;
+      gap: 2rem;
+      animation: marqueeScroll 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 6vw, 5rem);
+      -webkit-text-stroke: 1px var(--fg);
+      color: transparent;
+      letter-spacing: -0.03em;
+    }
+
+    .marquee-item-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(3rem, 6vw, 5rem);
+      color: var(--fg);
+      letter-spacing: -0.03em;
+    }
+
+    .marquee-star {
+      color: var(--accent);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ----- SECTION STYLES ----- */
+    .section-padding {
+      padding: 5rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(30, 23, 19, 0.4);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: var(--fg);
+    }
+
+    .section-heading-stroke {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      -webkit-text-stroke: 1px var(--fg);
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .body-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      color: rgba(30, 23, 19, 0.7);
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    /* ----- GRID LAYOUTS ----- */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .grid-2col>* {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .grid-2col>*:last-child {
+      border-right: none;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .grid-3col>* {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3col>*:last-child {
+      border-right: none;
+    }
+
+    /* ----- IMAGE CARD ----- */
+    .img-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.4);
+      transition: filter 0.5s var(--ease-industrial);
+    }
+
+    .img-card:hover img {
+      filter: grayscale(0);
+    }
+
+    .img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(30, 23, 19, 0.7));
+      color: #FFFFFF;
+    }
+
+    /* ----- CLIP-PATH PROJECT LIST ----- */
+    .project-list-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 300px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-list-item:last-child {
+      border-bottom: none;
+    }
+
+    .project-text {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .project-list-item:hover .project-text {
+      font-style: italic;
+    }
+
+    .project-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      transition: all 0.3s;
+    }
+
+    .project-list-item:hover .project-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .project-category {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(30, 23, 19, 0.4);
+      margin-top: 0.5rem;
+    }
+
+    .project-image-reveal {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image-reveal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 100%);
+      transition: clip-path 0.6s var(--ease-industrial);
+      filter: grayscale(1);
+    }
+
+    .project-list-item:hover .project-image-reveal img {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .project-image-reveal .color-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0;
+      mix-blend-mode: multiply;
+      transition: opacity 0.6s var(--ease-industrial);
+    }
+
+    .project-list-item:hover .project-image-reveal .color-overlay {
+      opacity: 0.25;
+    }
+
+    .view-circle {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-industrial);
+      z-index: 2;
+    }
+
+    .project-list-item:hover .view-circle {
+      opacity: 1;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer-industrial {
+      background: var(--fg);
+      color: #FFFFFF;
+      padding: 4rem 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: none;
+    }
+
+    .footer-bg-marquee {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 18vw;
+      opacity: 0.03;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: bgMarquee 35s linear infinite;
+      letter-spacing: -0.05em;
+      z-index: 0;
+      color: var(--accent);
+    }
+
+    @keyframes bgMarquee {
+      0% { transform: translateY(-50%) translateX(0); }
+      100% { transform: translateY(-50%) translateX(-50%); }
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--grid-max);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-logo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+
+    .footer-logo-serif {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #FFFFFF;
+    }
+
+    .footer-logo-sans {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+    }
+
+    .footer-tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.5;
+    }
+
+    .footer-col-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col p {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .footer-email-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: border-color 0.3s;
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    .footer-email-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .footer-social {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 0.3rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .footer-social:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot-green {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseRing 2.5s infinite;
+    }
+
+    .copyright-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 1024px) {
+      .header-left {
+        display: none;
+      }
+
+      .header-right .cta-btn {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-right {
+        min-height: 50vh;
+      }
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      .grid-2col>* {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .grid-3col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .project-list-item {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .project-text {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .project-image-reveal {
+        height: 250px;
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .section-padding {
+        padding: 3rem 1.5rem;
+      }
+      .hero-left {
+        padding: 3rem 1.5rem;
+      }
+      .glass-card {
+        bottom: 1.5rem;
+        right: 1rem;
+        min-width: 160px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .fixed-header {
+        padding: 0 1rem;
+        height: 65px;
+      }
+
+      .header-center .logo-img {
+        height: 76px;
+      }
+
+      .hamburger-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .hamburger-line {
+        width: 16px;
+        margin: 2px 0;
+      }
+
+      .hamburger-btn.active .hamburger-line:nth-child(1) {
+        transform: translateY(5.5px) rotate(45deg);
+      }
+
+      .hamburger-btn.active .hamburger-line:nth-child(3) {
+        transform: translateY(-5.5px) rotate(-45deg);
+      }
+
+      .mobile-menu-panel {
+        max-width: 100%;
+        padding: 1.5rem 1.8rem 2rem;
+      }
+
+      .mobile-nav-link {
+        font-size: 2.2rem;
+      }
+
+      .mobile-close-btn {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 1rem;
+      }
+
+      .mobile-close-btn::before,
+      .mobile-close-btn::after {
+        width: 14px;
+      }
+
+      .grid-3col {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      .hero-heading {
+        font-size: 3.5rem;
+      }
+      .hero-heading-italic {
+        font-size: 3rem;
+      }
+      .hero-heading-solid {
+        font-size: 3rem;
+      }
+      .tech-readout {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .start-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+      }
+      .marquee-ticker {
+        height: 80px;
+      }
+      .marquee-item,
+      .marquee-item-italic {
+        font-size: 2rem;
+      }
+      .section-padding {
+        padding: 2.5rem 1.2rem;
+      }
+      .hero-left {
+        padding: 2.5rem 1.2rem;
+      }
+      .project-name {
+        font-size: 1.5rem;
+      }
+      .project-text {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero-heading {
+        font-size: 2.8rem;
+      }
+      .hero-heading-italic {
+        font-size: 2.4rem;
+      }
+      .hero-heading-solid {
+        font-size: 2.4rem;
+      }
+      .header-center .logo-img {
+        height: 28px;
+      }
+      .mobile-nav-link {
+        font-size: 1.8rem;
+      }
+      .mobile-menu-panel {
+        padding: 1.2rem 1.5rem 1.8rem;
+      }
+    }
+  </style>
+<base target="_blank">
+</head>
+<body>
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay"></div>
+
+  <!-- STRUCTURAL GRID -->
+  <div class="structural-grid">
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="fixed-header">
+    <div class="header-left">
+      <a href="#hero" class="nav-link">Work</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#process-section" class="nav-link">Process</a>
+
+    </div>
+    <div class="header-center">
+      <img src="img/Adobe Express - file.png" alt="Logo" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div style="display:none;align-items:baseline;gap:0.3rem;">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:1.2rem;color:var(--fg);">Mahi</span>
+        <span style="font-family:'Inter',sans-serif;font-weight:900;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--fg);">JAMADAR</span>
+      </div>
+    </div>
+    <div class="header-right">
+<a href="https://forms.gle/geewTYydpDTq4Rt26">
+  <button class="cta-btn" id="">
+    Start Project
+  </button>
+</a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+  <!-- MOBILE MENU PANEL -->
+  <div class="mobile-menu-panel" id="mobileMenuPanel">
+    <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close menu"></button>
+    <div class="mobile-menu-links">
+      <a href="#hero" class="mobile-nav-link">Work</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#process-section" class="mobile-nav-link">Process</a>
+      <a href="#footer" class="mobile-nav-link">Contact</a>
+    </div>
+    <div class="mobile-menu-footer">
+<a href="https://forms.gle/geewTYydpDTq4Rt26">
+  <button class="mobile-cta-btn" id="">
+    Start Project
+  </button>
+</a>
+      <div class="mobile-status">
+        <div class="mobile-status-dot"></div>
+        <span>Available for Projects</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <div class="status-indicator">
+          <div class="status-pulse"></div>
+          <span class="status-text">Available for Projects</span>
+        </div>
+        <h1 class="hero-heading">BRAND</h1>
+        <h1 class="hero-heading-italic">Strategist</h1>
+        <h1 class="hero-heading-solid">Portfolio</h1>
+        <div class="tech-readout">
+          <span>Research · Analysis · Positioning</span>
+          <span>17 · India · 4+ Years</span>
+        </div>
+        <button class="start-btn" id="exploreWorkBtn">
+          Explore Work <span class="arrow-icon">→</span>
+        </button>
+      </div>
+      <div class="hero-right">
+        <div class="hero-image-frame">
+          <img src="https://placehold.co/800x1000/D4D4D8/1E1713?text=Mahi+Jamadar" alt="Mahi Jamadar">
+        </div>
+        <div class="glass-card">
+          <p class="mono-label">System Status</p>
+          <div class="stat-bar">
+            <div class="stat-fill" style="width: 80px;"></div>
+            <span class="stat-value">Research</span>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-fill" style="width: 95px;"></div>
+            <span class="stat-value">Analysis</span>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-fill" style="width: 70px;"></div>
+            <span class="stat-value">Strategy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-ticker" id="marquee">
+      <div class="marquee-content">
+        <span class="marquee-item">RESEARCH</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item-italic">Analysis</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">POSITIONING</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item-italic">Strategy</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">RESEARCH</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item-italic">Analysis</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item">POSITIONING</span>
+        <span class="marquee-star">✦</span>
+        <span class="marquee-item-italic">Strategy</span>
+        <span class="marquee-star">✦</span>
+      </div>
+    </div>
+
+    <!-- OPENING STATEMENT -->
+    <section class="section-padding grid-2col" id="about">
+      <div>
+        <p class="section-label">Opening Statement</p>
+        <h2 class="section-heading">Most brands are <span style="font-style: normal; font-weight: 900; font-family: 'Inter', sans-serif; -webkit-text-stroke: 1px #1E1713; color: transparent;">invisible</span> to their ideal customers.</h2>
+      </div>
+      <div style="display: flex; align-items: center;">
+        <p class="body-text">
+          Most brands offer solid products and maintain active pages, yet they remain invisible to their ideal customers. I specialize in closing that critical gap, transforming "worth buying" into the clear, compelling reason strangers choose you over every competitor.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHO I AM -->
+    <section class="section-padding">
+      <div class="grid-2col">
+        <div class="img-card">
+          <img src="https://i.postimg.cc/FzChfxbH/study-studying-student-aesthetic-motivation-studymotivation-school-exams-examstress-goals.jpg" alt="Research">
+          <div class="img-overlay">
+            <p class="section-label" style="color: #FFFFFF; opacity: 0.9;">4 Years Deep</p>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <p class="section-label">Who I Am</p>
+          <h2 class="section-heading-stroke">FORGET DESIGNER,</h2>
+          <h2 class="section-heading">writer, or social media manager. <span style="font-style: normal; font-weight: 900; font-family: 'Inter';">That's not me.</span></h2>
+          <p class="body-text" style="margin-top: 1rem;">
+            Mahi Jamadar here, a 17-year-old from India with brands on the brain. For the past 4 years, I've been deep in the creative and digital world, spending the last 2 working professionally with clients on their briefs and strategies that actually deliver. I'm a brand strategist at heart.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="section-padding" id="about-me">
+      <p class="section-label">About Me</p>
+      <div class="grid-2col">
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <h2 class="section-heading-stroke">HEY, I'M</h2>
+          <h2 class="section-heading" style="margin-bottom: 1.5rem;"><span style="font-style: normal; font-weight: 900; font-family: 'Inter', sans-serif; -webkit-text-stroke: 1px #1E1713; color: transparent;">Mahi Jamadar</span></h2>
+          <p class="body-text" style="margin-top: 0.5rem;">
+            Kolkata-based freelance brand strategist and digital marketing whiz, blending sharp competitor insights with creative content that helps brands stand out and grow. With roots in video editing and a passion for turning research into real strategies, I love crafting personal brands that feel authentic and unstoppable.
+          </p>
+        </div>
+        <div class="img-card" style="aspect-ratio: 4/3;">
+          <img src="https://placehold.co/800x600/8B8A6B/1E1713?text=Mahi+Jamadar" alt="Mahi Jamadar - Brand Strategist">
+          <div class="img-overlay">
+            <p class="section-label" style="color: #FFFFFF; opacity: 0.9;">Kolkata · India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- WHAT I DO -->
+    <section class="section-padding">
+      <p class="section-label">What I Do</p>
+      <h2 class="section-heading-stroke">PURE STRATEGY.</h2>
+      <h2 class="section-heading">No fluff. No design. No content.</h2>
+      <p class="body-text" style="margin-top: 1.5rem;">
+        I am a brand strategist. My only job is to figure out where your brand should stand in the market, who it is really speaking to, and what needs to change for people to choose you over everyone else.
+      </p>
+    </section>
+
+    <!-- WHAT YOU GET -->
+    <section class="section-padding" style="padding: 0;">
+      <div class="grid-3col">
+        <div><p class="section-label">01 · Market Research</p><p class="body-text">Pinpointing growth pockets, saturated zones, and untapped opportunities.</p></div>
+        <div><p class="section-label">02 · Competitor Analysis</p><p class="body-text">Full strategic map of rivals, blind spots, and your stand-out space.</p></div>
+        <div><p class="section-label">03 · Audience Research</p><p class="body-text">Real data on who's buying, what frustrates them, and drives choices.</p></div>
+        <div><p class="section-label">04 · Brand Positioning</p><p class="body-text">Your exact market slot — the no-brainer pick for your ideal customer.</p></div>
+        <div><p class="section-label">05 · Strategy Document</p><p class="body-text">One polished, actionable file ready for your entire team from day one.</p></div>
+        <div class="img-card"><img src="https://i.postimg.cc/XNDDXhSp/notes-and-code.jpg" alt="Strategy Doc"></div>
+      </div>
+    </section>
+
+    <!-- PROCESS - CLIP PATH -->
+    <section class="section-padding" style="padding: 0;" id="process-section">
+      <div class="project-list-item">
+        <div class="project-text"><p class="section-label">01</p><p class="project-name">Discovery</p><p class="project-category">Questionnaire & Briefing Call</p></div>
+        <div class="project-image-reveal"><img src="https://i.postimg.cc/nrp1s4Fk/Personal-Branding-Photography-for-female-entrepreneurs-BYCARLIJN-JPG.jpg" alt="Discovery"><div class="color-overlay"></div><div class="view-circle">→</div></div>
+      </div>
+      <div class="project-list-item">
+        <div class="project-text"><p class="section-label">02</p><p class="project-name">Research</p><p class="project-category">Market · Competitors · Audience</p></div>
+        <div class="project-image-reveal"><img src="https://i.postimg.cc/rsDwNbwm/37f78808-5a25-4509-a9a9-834d47d9fef8.jpg" alt="Research"><div class="color-overlay"></div><div class="view-circle">→</div></div>
+      </div>
+      <div class="project-list-item">
+        <div class="project-text"><p class="section-label">03</p><p class="project-name">Analysis</p><p class="project-category">Connecting Dots & Finding Gaps</p></div>
+        <div class="project-image-reveal"><img src="https://i.postimg.cc/hPDTW43K/184fe603-d641-4c49-b68d-7b80c9c6e3e2.jpg" alt="Analysis"><div class="color-overlay"></div><div class="view-circle">→</div></div>
+      </div>
+      <div class="project-list-item">
+        <div class="project-text"><p class="section-label">04</p><p class="project-name">Strategy</p><p class="project-category">Complete Brand Positioning</p></div>
+        <div class="project-image-reveal"><img src="https://i.postimg.cc/C1BKjX17/Portraits-Architecture-at-the-NPG-Indesign-Live.jpg" alt="Strategy"><div class="color-overlay"></div><div class="view-circle">→</div></div>
+      </div>
+      <div class="project-list-item">
+        <div class="project-text"><p class="section-label">05</p><p class="project-name">Delivery</p><p class="project-category">Professional Strategy Document</p></div>
+        <div class="project-image-reveal"><img src="https://i.postimg.cc/XNDDXhSp/notes-and-code.jpg" alt="Delivery"><div class="color-overlay"></div><div class="view-circle">→</div></div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="section-padding grid-2col">
+      <div>
+        <p class="section-label">Background</p>
+        <h2 class="section-heading-stroke">EXPERIENCE</h2>
+        <h2 class="section-heading">that matters</h2>
+        <div style="margin-top: 2rem;">
+          <p style="font-weight: 700; color: var(--fg);">Al-Mateen Foundation</p><p class="body-text">UK based NGO — Video production & content strategy</p>
+          <p style="font-weight: 700; margin-top: 1rem; color: var(--fg);">Oriflame India</p><p class="body-text">Direct collaboration with the Co-Founder</p>
+          <p style="font-weight: 700; margin-top: 1rem; color: var(--fg);">12+ Brands & Creators</p><p class="body-text">Across industries — real market understanding</p>
+        </div>
+      </div>
+      <div class="img-card" style="aspect-ratio: 3/4;"><img src="https://placehold.co/600x800/8B8A6B/1E1713?text=4+Years" alt="4 Years"></div>
+    </section>
+
+    <!-- WHO THIS IS FOR -->
+    <section class="section-padding">
+      <p class="section-label">Fit</p>
+      <h2 class="section-heading-stroke">WHO THIS</h2>
+      <h2 class="section-heading">is for</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+        <div style="border: 1px solid var(--border); padding: 1.5rem;"><p style="font-weight: 700; color: var(--fg);">Invisible despite great product</p><p class="body-text">Your product is good but your brand goes unnoticed.</p></div>
+        <div style="border: 1px solid var(--border); padding: 1.5rem;"><p style="font-weight: 700; color: var(--fg);">Spending but nothing cuts through</p><p class="body-text">You're trying everything but nothing works.</p></div>
+        <div style="border: 1px solid var(--border); padding: 1.5rem;"><p style="font-weight: 700; color: var(--fg);">Competitors winning unfairly</p><p class="body-text">They aren't better — that gap needs closing.</p></div>
+        <div style="border: 1px solid var(--border); padding: 1.5rem;"><p style="font-weight: 700; color: var(--fg);">Launching soon — strategy first</p><p class="body-text">Get positioning right before spending a rupee.</p></div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="section-padding" style="text-align: center;">
+      <h2 class="section-heading-stroke" style="font-size: clamp(2.5rem, 5vw, 4rem);">YOU ALREADY HAVE</h2>
+      <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3rem);">something worth building.</h2>
+      <p class="body-text" style="margin: 1.5rem auto; text-align: center;">
+        You just need to know exactly where to stand so the right people can find it.<br>
+        <strong style="color: var(--fg);">That is what I do.</strong>
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-industrial" id="footer">
+      <div class="footer-bg-marquee">BRAND STRATEGY · RESEARCH · ANALYSIS · POSITIONING ·</div>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-logo-col">
+            <div class="footer-logo">
+              <span class="footer-logo-serif">Mahi</span>
+              <span class="footer-logo-sans">JAMADAR</span>
+            </div>
+            <p class="footer-tagline">
+              Brand Strategist<br>
+              Research · Analysis · Positioning
+            </p>
+            <p style="font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.75rem; color: rgba(255,255,255,0.45);">
+              17 · India · Working Worldwide
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">Navigate</p>
+            <p style="cursor:pointer;" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Home</p>
+            <p style="cursor:pointer;" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</p>
+            <p style="cursor:pointer;" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Work</p>
+            <p style="cursor:pointer;" onclick="document.getElementById('process-section').scrollIntoView({behavior:'smooth'})">Process</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">Contact</p>
+            <a href="mailto:mahijamadarwork@gmail.com" class="footer-email-link">mahijamadarwork@gmail.com</a>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem;">@themjbrand</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">Connect</p>
+            <p class="footer-social">Instagram</p>
+            <p class="footer-social">LinkedIn</p>
+            <p class="footer-social">Twitter / X</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="system-status">
+            <div class="status-dot-green"></div>
+            <span class="copyright-text">System Operational</span>
+          </div>
+          <span class="copyright-text">© 2025 Mahi Jamadar — Brand Strategy Portfolio</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+      const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+      const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      const mobileCtaBtn = document.getElementById('mobileCtaBtn');
+      const desktopCtaBtn = document.getElementById('desktopCtaBtn');
+
+      function openMenu() {
+        hamburgerBtn.classList.add('active');
+        mobileMenuOverlay.classList.add('active');
+        mobileMenuPanel.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        hamburgerBtn.classList.remove('active');
+        mobileMenuOverlay.classList.remove('active');
+        mobileMenuPanel.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      hamburgerBtn.addEventListener('click', () => {
+        if (hamburgerBtn.classList.contains('active')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      mobileCloseBtn.addEventListener('click', closeMenu);
+      mobileMenuOverlay.addEventListener('click', closeMenu);
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          if (targetId) {
+            const target = document.querySelector(targetId);
+            if (target) {
+              closeMenu();
+              setTimeout(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 400);
+            }
+          }
+        });
+      });
+
+      mobileCtaBtn.addEventListener('click', () => {
+        closeMenu();
+        setTimeout(() => {
+          const footer = document.getElementById('footer');
+          if (footer) footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 400);
+      });
+
+      if (desktopCtaBtn) {
+        desktopCtaBtn.addEventListener('click', () => {
+          const footer = document.getElementById('footer');
+          if (footer) footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      document.querySelectorAll('.header-left .nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          if (targetId) {
+            const target = document.querySelector(targetId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+
+      const exploreBtn = document.getElementById('exploreWorkBtn');
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', () => {
+          const marquee = document.getElementById('marquee');
+          if (marquee) marquee.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && hamburgerBtn.classList.contains('active')) {
+          closeMenu();
+        }
+      });
+
+      console.log('Warm Industrial · Brand Strategist · System Online · Color Scheme: #1E1713 + #8B8A6B');
+    })();
+  </script>
+</body>
+</html>
